@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+reports/shots/
+reports/*.log
+.env
+.env.*
