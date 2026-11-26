@@ -1,0 +1,46 @@
+{
+  "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "FCP": "1.2 s",
+    "LCP": "1.2 s",
+    "TBT": "0 ms",
+    "CLS": "0",
+    "SI": "1.2 s"
+  },
+  "audits": [
+    {
+      "id": "first-contentful-paint",
+      "score": 0.99,
+      "title": "First Contentful Paint",
+      "display": "1.2 s"
+    },
+    {
+      "id": "cache-insight",
+      "score": 0.5,
+      "title": "Use efficient cache lifetimes",
+      "display": "Est savings of 33 KiB"
+    },
+    {
+      "id": "document-latency-insight",
+      "score": 0.5,
+      "title": "Document request latency",
+      "display": "Est savings of 16 KiB"
+    },
+    {
+      "id": "network-dependency-tree-insight",
+      "score": 0,
+      "title": "Network dependency tree"
+    },
+    {
+      "id": "render-blocking-insight",
+      "score": 0,
+      "title": "Render-blocking requests",
+      "display": "Est savings of 150 ms"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "page": "index.html",
+    "valid": true,
+    "messages": []
+  },
+  {
+    "page": "404.html",
+    "valid": true,
+    "messages": []
+  }
+]

@@ -1,0 +1,5 @@
+lighthouse audit: first-contentful-paint 1.2 s
+lighthouse audit: cache-insight Est savings of 33 KiB
+lighthouse audit: document-latency-insight Est savings of 16 KiB
+lighthouse audit: network-dependency-tree-insight 
+lighthouse audit: render-blocking-insight Est savings of 150 ms
