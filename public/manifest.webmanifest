@@ -1,0 +1,12 @@
+{
+  "name": "oklch.guide",
+  "short_name": "oklch.guide",
+  "description": "An interactive field guide to modern CSS color: OKLCH, color-mix(), relative color syntax, the P3 gamut and contrast.",
+  "start_url": "/",
+  "display": "minimal-ui",
+  "background_color": "#f9f7f3",
+  "theme_color": "#f9f7f3",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
