@@ -1,0 +1,60 @@
+---
+/**
+ * Palette generator: a base oklch color, a harmony rule, and a step count,
+ * producing a ramp of tokens as copyable CSS custom properties.
+ */
+---
+
+<section id="palette" class="section" aria-labelledby="palette-title">
+  <div class="section-lede">
+    <p class="kicker"><b>03</b> Tool: palette</p>
+    <h2 id="palette-title" class="display">A ramp is one hue with a plan.</h2>
+    <p class="muted">
+      Because OKLCH lightness is perceptually even, a ramp built by stepping L
+      and C at a fixed hue looks evenly spaced to the eye, which hex ramps never
+      manage. Pick a base, a rule, and a step count, then copy the tokens.
+    </p>
+  </div>
+
+  <div class="tool">
+    <div class="tool-head">
+      <h3>palette generator</h3>
+      <p>Output is plain <code>oklch()</code> custom properties, ready to paste into <code>:root</code>.</p>
+    </div>
+    <div class="tool-body" data-palette>
+      <div class="cluster">
+        <div class="field">
+          <label for="pl-base">Base color</label>
+          <input type="text" id="pl-base" value="oklch(0.62 0.14 245)" spellcheck="false" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="pl-rule">Harmony</label>
+          <select id="pl-rule" class="btn">
+            <option value="mono">Monochrome ramp</option>
+            <option value="complement">Complementary pair</option>
+            <option value="triad">Triad</option>
+            <option value="split">Split complement</option>
+            <option value="analog">Analogous</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="label"><label for="pl-steps">Steps per hue</label> <output id="pl-steps-out">6</output></div>
+          <input type="range" id="pl-steps" min="3" max="9" step="1" value="6" />
+        </div>
+      </div>
+
+      <div class="palette-strip" id="pl-strip" aria-hidden="true"></div>
+
+      <div class="code" id="pl-code-wrap">
+        <pre id="pl-code">:root &#123;
+  --color-1: oklch(0.62 0.14 245);
+&#125;</pre>
+        <button type="button" class="btn code-copy" data-copy="#pl-code">Copy</button>
+      </div>
+      <p class="small faint">
+        Each hue keeps the base chroma but scales it with lightness, so the ends
+        of the ramp do not clip. Lightness runs from 0.20 to 0.95 in even steps.
+      </p>
+    </div>
+  </div>
+</section>

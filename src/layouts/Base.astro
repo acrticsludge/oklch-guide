@@ -1,0 +1,104 @@
+---
+import "../styles/global.css";
+
+const {
+  title = "oklch.guide: a field guide to modern CSS color",
+  description = "An interactive reference for OKLCH, color-mix(), relative color syntax, the P3 gamut, and contrast. Live tools, real math, copyable CSS.",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL("/og.png", Astro.site).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "oklch.guide",
+  url: "https://oklch.guide/",
+  description,
+};
+
+const isHome = Astro.url.pathname === "/";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f9f7f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141418" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="oklch.guide" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script is:inline src="/theme-init.js"></script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="page">
+        <a class="wordmark" href="/"><b>oklch</b><span>.guide</span></a>
+        <nav aria-label="Sections">
+          <ul>
+            <li><a href="#picker">Picker</a></li>
+            <li><a href="#contrast">Contrast</a></li>
+            <li><a href="#palette">Palette</a></li>
+            <li><a href="#model">Model</a></li>
+            <li><a href="#mixing">Mixing</a></li>
+            <li><a href="#relative">Relative</a></li>
+            <li><a href="#gamut">Gamut</a></li>
+          </ul>
+        </nav>
+        <div class="theme-toggle" role="group" aria-label="Color theme">
+          <button type="button" data-theme-choice="light" aria-pressed="false">light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">dark</button>
+          <button type="button" data-theme-choice="auto" aria-pressed="true">auto</button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="page">
+        <span>oklch.guide: built with Astro, no trackers, no third-party requests.</span>
+        <span class="cluster">
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch">MDN: oklch()</a>
+          <a href="https://www.w3.org/TR/css-color-4/">CSS Color 4</a>
+          <a href="https://www.w3.org/TR/css-color-5/">CSS Color 5</a>
+        </span>
+      </div>
+    </footer>
+    <script>
+      import "../scripts/theme.js";
+    </script>
+    {isHome && (
+      <script>
+        import "../scripts/picker.js";
+        import "../scripts/contrast.js";
+        import "../scripts/palette.js";
+        import "../scripts/mix.js";
+        import "../scripts/relative.js";
+        import "../scripts/model.js";
+        import "../scripts/copy.js";
+      </script>
+    )}
+  </body>
+</html>

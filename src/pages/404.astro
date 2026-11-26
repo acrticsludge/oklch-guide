@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Not found: oklch.guide"
+  description="That page is outside the gamut. Back to the field guide."
+>
+  <div class="page">
+    <section class="section not-found" aria-labelledby="nf-title">
+      <p class="kicker"><b>404</b> out of gamut</p>
+      <h1 id="nf-title">This page is outside the gamut.</h1>
+      <p class="muted">
+        The URL maps to no color on our palette. Try the field guide itself:
+      </p>
+      <p><a class="btn" href="/">Return to oklch.guide</a></p>
+      <div class="nf-strip" role="img" aria-label="A row of colors fading to grey"></div>
+    </section>
+  </div>
+</Base>

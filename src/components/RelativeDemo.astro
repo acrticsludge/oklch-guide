@@ -1,0 +1,51 @@
+---
+/**
+ * Relative color syntax demo: one base color, a few transformations written
+ * literally as CSS, e.g. oklch(from var(--base) l calc(l - 0.2) c h).
+ */
+---
+
+<section id="relative" class="section" aria-labelledby="relative-title">
+  <div class="section-lede">
+    <p class="kicker"><b>06</b> Relative color syntax</p>
+    <h2 id="relative-title" class="display">Derive, don't duplicate.</h2>
+    <p class="muted">
+      <code>oklch(from &lt;color&gt; l c h)</code> takes an existing color apart and
+      lets you rewrite its channels, with <code>calc()</code> allowed on each one.
+      A single token becomes a whole system: hover states, borders, disabled
+      variants, all derived from one value.
+    </p>
+  </div>
+
+  <div class="prose">
+    <p>
+      The <code>from</code> keyword names the source color; the three channel
+      identifiers <code>l</code>, <code>c</code>, <code>h</code> hold its
+      coordinates and can be used like any numbers. Alpha is <code>alpha</code>.
+      Supported in all current browsers since 2024; see
+      <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#relative_color_syntax">MDN on relative color syntax</a>.
+    </p>
+  </div>
+
+  <div class="tool">
+    <div class="tool-head">
+      <h3>one color, many derivatives</h3>
+      <p>Edit the base and every swatch recomputes through the browser's own parser.</p>
+    </div>
+    <div class="tool-body" data-relative>
+      <div class="field">
+        <label for="rl-base">Base color</label>
+        <input type="text" id="rl-base" value="oklch(0.62 0.16 250)" spellcheck="false" autocomplete="off" />
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>Derived from the base with relative color syntax</caption>
+          <thead>
+            <tr><th scope="col">Intent</th><th scope="col">CSS</th><th scope="col">Swatch</th></tr>
+          </thead>
+          <tbody id="rl-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

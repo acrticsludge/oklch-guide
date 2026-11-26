@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>og card</title>
+    <style>
+      html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+      .card {
+        width: 1200px; height: 630px; display: grid; grid-template-rows: 1fr auto;
+        background: #f9f7f3; color: #191a1e;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      .inner { padding: 64px 72px; display: grid; align-content: space-between; }
+      .kicker { font-family: Menlo, Consolas, monospace; font-size: 22px; letter-spacing: 0.12em; text-transform: uppercase; color: #5c5d63; margin: 0; }
+      h1 { font-size: 104px; line-height: 0.95; letter-spacing: -0.04em; margin: 36px 0 0; font-weight: 500; max-width: 15ch; }
+      h1 em { font-style: italic; color: #4b4c52; font-weight: 400; }
+      .rule { border-top: 1px solid #c2c0ba; }
+      .spectrum {
+        height: 120px;
+        background: linear-gradient(to right,
+          oklch(0.7 0.20 0), oklch(0.7 0.19 15), oklch(0.7 0.19 30),
+          oklch(0.7 0.20 45), oklch(0.7 0.16 60), oklch(0.7 0.15 75),
+          oklch(0.7 0.14 90), oklch(0.7 0.15 105), oklch(0.7 0.17 120),
+          oklch(0.7 0.20 135), oklch(0.7 0.19 150), oklch(0.7 0.15 165),
+          oklch(0.7 0.13 180), oklch(0.7 0.12 195), oklch(0.7 0.12 210),
+          oklch(0.7 0.13 225), oklch(0.7 0.16 240), oklch(0.7 0.16 255),
+          oklch(0.7 0.16 270), oklch(0.7 0.16 285), oklch(0.7 0.19 300),
+          oklch(0.7 0.23 315), oklch(0.7 0.31 330), oklch(0.7 0.25 345),
+          oklch(0.7 0.20 360));
+      }
+      .foot { display: flex; justify-content: space-between; padding: 20px 72px 28px; font-family: Menlo, Consolas, monospace; font-size: 20px; color: #5c5d63; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="inner">
+        <p class="kicker">Field guide: CSS Color 4 and 5</p>
+        <h1>Color that behaves like <em>light</em>.</h1>
+      </div>
+      <div class="rule"></div>
+      <div class="spectrum"></div>
+      <div class="foot"><span>oklch.guide</span><span>oklch / color-mix / relative / P3 / contrast</span></div>
+    </div>
+  </body>
+</html>

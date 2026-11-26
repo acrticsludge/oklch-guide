@@ -1,0 +1,66 @@
+---
+/**
+ * Gamut explainer: sRGB vs Display-P3 vs Rec.2020 as nested outlines, drawn
+ * with CSS conic gradients and a chroma-vs-hue comparison at fixed L.
+ */
+const L = 0.7;
+---
+
+<section id="gamut" class="section" aria-labelledby="gamut-title">
+  <div class="section-lede">
+    <p class="kicker"><b>07</b> Gamut</p>
+    <h2 id="gamut-title" class="display">Not every color can be shown.</h2>
+    <p class="muted">
+      A gamut is the set of colors a display can reproduce. sRGB is the smallest
+      common target; Display-P3 is wider, and most modern phones and laptops can
+      show it. OKLCH lets you say exactly which colors fall outside, and CSS
+      handles the mapping for you.
+    </p>
+  </div>
+
+  <div class="prose">
+    <h3>What happens to an out-of-gamut color?</h3>
+    <p>
+      An out-of-gamut <code>oklch()</code> value is not an error: it is valid CSS.
+      When the browser must paint it on a narrower display it maps it in, and the
+      CSS Color 4 spec prescribes local MINDE (minimum delta-E in OKLCH), which
+      reduces chroma while holding lightness and hue. Browsers used to simply clip
+      channels; most now follow the spec, but the exact result can still differ
+      between engines, so the picker above shows you the sRGB and P3 readings side
+      by side instead of promising one.
+    </p>
+    <p>
+      To opt into the wide gamut, write <code>color(display-p3 …)</code> or an
+      <code>oklch()</code> inside a <code>@supports (color: color(display-p3 0 0 0))</code>
+      block, or just author in oklch and let the display decide.
+    </p>
+  </div>
+
+  <div class="tool">
+    <div class="tool-head">
+      <h3>where the boundaries sit at L = 0.70</h3>
+      <p>Each field is painted with its space's widest colors at every hue; darker edges are where that space runs out of chroma.</p>
+    </div>
+    <div class="tool-body">
+      <div class="gamut-fields">
+        <figure>
+          <div class="gamut-field gamut-field--srgb" role="img" aria-label="sRGB chroma limit across all hues at lightness 0.7"></div>
+          <figcaption>sRGB</figcaption>
+        </figure>
+        <figure>
+          <div class="gamut-field gamut-field--p3" role="img" aria-label="Display-P3 chroma limit across all hues at lightness 0.7"></div>
+          <figcaption>Display-P3</figcaption>
+        </figure>
+        <figure>
+          <div class="gamut-field gamut-field--oklch" role="img" aria-label="OKLCH hue wheel at full chroma, showing colors beyond both gamuts"></div>
+          <figcaption>oklch hues (unclamped)</figcaption>
+        </figure>
+      </div>
+      <p class="small faint">
+        The first two fields use <code>oklch()</code> at the maximum chroma sRGB and P3
+        each allow, hue by hue. The third shows the raw hue circle; the parts that
+        look flat or wrong are the colors no ordinary display can show.
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+---
+/**
+ * color-mix() demo: two colors and a percentage, with the spec's premultiplied
+ * alpha interpolation mirrored in JS so the result is also shown as a number.
+ */
+const a = "#2f6f8f";
+const b = "#c96a32";
+---
+
+<section id="mixing" class="section" aria-labelledby="mixing-title">
+  <div class="section-lede">
+    <p class="kicker"><b>05</b> color-mix()</p>
+    <h2 id="mixing-title" class="display">Mixing happens in a chosen space.</h2>
+    <p class="muted">
+      <code>color-mix(in oklab, A 40%, B)</code> interpolates the coordinates, not
+      the pixels. Mixing in oklab keeps a clean midpoint where sRGB turns muddy,
+      because sRGB averages encoded values rather than light.
+    </p>
+  </div>
+
+  <div class="prose">
+    <p>
+      The default interpolation space is <code>oklab</code> since CSS Color 5;
+      naming the space explicitly is good practice. Mixing in <code>srgb</code>,
+      <code>oklch</code>, or <code>hsl</code> gives visibly different midpoints.
+    </p>
+  </div>
+
+  <div class="tool">
+    <div class="tool-head">
+      <h3>mix two colors</h3>
+      <p>A is weighted by the slider; B takes the rest.</p>
+    </div>
+    <div class="tool-body" data-mix>
+      <div class="cluster">
+        <div class="field">
+          <label for="mx-a">Color A</label>
+          <input type="text" id="mx-a" value={a} spellcheck="false" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="mx-b">Color B</label>
+          <input type="text" id="mx-b" value={b} spellcheck="false" autocomplete="off" />
+        </div>
+        <div class="field field--grow">
+          <div class="label"><label for="mx-pct">A share</label> <output id="mx-pct-out">40%</output></div>
+          <input type="range" id="mx-pct" min="0" max="100" step="1" value="40" />
+        </div>
+      </div>
+
+      <div class="compare" id="mx-compare" role="group" aria-labelledby="mx-compare-cap">
+        <p class="label mono small muted" id="mx-compare-cap">Mix result in different interpolation spaces</p>
+        <div class="cmp-row cmp-head">
+          <span></span><div>srgb</div><div>oklab</div><div>oklch</div>
+        </div>
+        <div class="cmp-row" id="mx-row"></div>
+      </div>
+      <div class="code">
+        <pre id="mx-code" tabindex="0">background: color-mix(in oklab, #2f6f8f 40%, #c96a32);</pre>
+        <button type="button" class="btn code-copy" data-copy="#mx-code">Copy</button>
+      </div>
+    </div>
+  </div>
+</section>

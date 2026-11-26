@@ -1,0 +1,147 @@
+---
+import Base from "../layouts/Base.astro";
+import Picker from "../components/Picker.astro";
+import ContrastChecker from "../components/ContrastChecker.astro";
+import PaletteGenerator from "../components/PaletteGenerator.astro";
+import ModelCompare from "../components/ModelCompare.astro";
+import MixDemo from "../components/MixDemo.astro";
+import RelativeDemo from "../components/RelativeDemo.astro";
+import GamutDemo from "../components/GamutDemo.astro";
+---
+
+<Base>
+  <div class="page">
+    <header class="hero">
+      <p class="kicker"><b>Field guide</b> css color, level 4 and 5</p>
+      <h1>Color that behaves like <em>light</em>, not like a number.</h1>
+      <p class="hero-sub">
+        oklch, color-mix(), relative color syntax, the P3 gamut and contrast,
+        explained with the real math and four tools that compute it in your browser.
+      </p>
+      <div>
+        <div class="spectrum" role="img" aria-label="Hue spectrum at constant lightness: every hue from 0 to 360 degrees in OKLCH"></div>
+        <div class="spectrum-tick" aria-hidden="true">
+          <span>0°</span><span>60</span><span>120</span><span>180</span><span>240</span><span>300</span><span>360</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="what-title">
+      <div class="section-lede">
+        <p class="kicker"><b>00</b> The model</p>
+        <h2 id="what-title" class="display">OKLCH is OKLab in polar form.</h2>
+      </div>
+      <div class="prose">
+        <p>
+          <code>oklch(L C H)</code> is the cylindrical form of <code>oklab</code>,
+          a perceptual color space derived from human cone responses by Björn
+          Ottosson. <b>L</b> is perceived lightness from 0 (black) to 1 (white),
+          <b>C</b> is chroma (how far from grey), and <b>H</b> is a hue angle in
+          degrees. Because the space is designed so that equal numeric steps look
+          like equal perceptual steps, the same <code>L</code> reads as the same
+          brightness regardless of hue. That is the property HSL lacks.
+        </p>
+        <p>
+          CSS defines it in
+          <a href="https://www.w3.org/TR/css-color-4/#ok-lab">CSS Color 4, section 9.2</a>
+          and MDN documents the syntax at
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch">oklch()</a>.
+          A hue of 0 is roughly pink-red, 90 is yellow-green, 180 is cyan,
+          270 is blue-violet.
+        </p>
+        <details class="details">
+          <summary>Why not just use HSL?</summary>
+          <div class="prose">
+            <p>
+              HSL is a transformation of sRGB: its "lightness" is the midpoint of
+              the largest and smallest channel, which has nothing to do with
+              perceived brightness. Yellow at <code>hsl(60 100% 50%)</code> and blue
+              at <code>hsl(240 100% 50%)</code> both claim 50% lightness but differ
+              enormously in how bright they look. OKLCH fixes this because L is
+              fit to human perception. The model comparison below lets you see it.
+            </p>
+          </div>
+        </details>
+        <details class="details">
+          <summary>What do the numbers mean in practice?</summary>
+          <div class="prose">
+            <p>
+              <b>L</b>: 0.4 is a dark surface, 0.7 a mid color, 0.95 near-paper.
+              <b>C</b>: 0 is grey, 0.04 a whisper of tint, 0.1 a solid color, 0.2+
+              vivid, and above roughly 0.15 many hues leave sRGB. <b>H</b>: keep it
+              fixed and only the character changes, not the identity.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <Picker />
+
+    <ModelCompare />
+
+    <ContrastChecker />
+
+    <PaletteGenerator />
+
+    <section id="mixing-intro" class="section" aria-labelledby="mix-intro-title">
+      <div class="section-lede">
+        <p class="kicker"><b>05</b> Mixing</p>
+        <h2 id="mix-intro-title" class="display">Interpolation needs a space.</h2>
+      </div>
+      <div class="prose">
+        <p>
+          <code>color-mix(in &lt;space&gt;, A, B)</code> blends two colors by
+          interpolating their coordinates in the named space. The default is
+          <code>oklab</code>. Mix in <code>srgb</code> and the midpoint of blue and
+          yellow is a muddy grey, because sRGB coordinates average encoded values.
+          Mix in <code>oklch</code> and the path curves through hue, which can
+          produce surprising intermediate hues. There is no correct space, only an
+          intended one: spec references at
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix">MDN: color-mix()</a>
+          and <a href="https://www.w3.org/TR/css-color-5/#color-mix">CSS Color 5</a>.
+        </p>
+      </div>
+    </section>
+
+    <MixDemo />
+
+    <RelativeDemo />
+
+    <GamutDemo />
+
+    <section class="section" aria-labelledby="more-title">
+      <div class="section-lede">
+        <p class="kicker"><b>08</b> Notes</p>
+        <h2 id="more-title" class="display">Small print.</h2>
+      </div>
+      <div class="colophon">
+        <p>
+          Every number on this page is computed in your browser from the formulas
+          in the CSS Color 4/5 specs, Ottosson's OKLab reference implementation,
+          the WCAG 2.2 definition of relative luminance, and the APCA 0.98G-4g
+          reference code. No statistics are quoted; the math is the content.
+        </p>
+        <p>
+          Gamut boundaries are found by binary search over chroma, which is a
+          different (simpler) mapping than the local MINDE algorithm browsers use
+          when painting out-of-gamut colors; the picker shows both the sRGB and P3
+          readings rather than pretending they agree.
+        </p>
+        <p>
+          Sources:
+          <a href="https://www.w3.org/TR/css-color-4/">CSS Color 4</a>,
+          <a href="https://www.w3.org/TR/css-color-5/">CSS Color 5</a>,
+          <a href="https://bottosson.github.io/papers/oklab-intro/">OKLab: a perceptual color space</a>,
+          <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a>,
+          <a href="https://git.apcacontrast.com/">APCA</a>,
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value">MDN color values</a>.
+        </p>
+        <p>
+          No fonts, analytics, or third-party requests. One CSS file, a few ES
+          modules, and system type.
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>
