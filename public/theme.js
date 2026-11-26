@@ -43,3 +43,32 @@ buttons.forEach((b) => {
 });
 
 render();
+
+/* Masthead lifts a shadow once the page scrolls under it. */
+const masthead = document.querySelector(".masthead");
+if (masthead) {
+  const lift = () => masthead.toggleAttribute("data-lifted", window.scrollY > 8);
+  window.addEventListener("scroll", lift, { passive: true });
+  lift();
+}
+
+/* Reading progress bar: rAF-throttled, writes --progress for the CSS to scale. */
+{
+  const root = document.documentElement;
+  let ticking = false;
+  const update = () => {
+    const max = root.scrollHeight - root.clientHeight;
+    root.style.setProperty("--progress", max > 0 ? (root.scrollTop / max).toFixed(4) : "0");
+    ticking = false;
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true },
+  );
+}

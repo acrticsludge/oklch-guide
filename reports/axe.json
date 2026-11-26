@@ -10,9 +10,7 @@
   "notFound": {
     "url": "http://localhost:4319/404.html",
     "violations": [],
-    "passes": 23,
-    "incomplete": [
-      "color-contrast"
-    ]
+    "passes": 24,
+    "incomplete": []
   }
 }

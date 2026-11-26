@@ -8,7 +8,7 @@
   "metrics": {
     "FCP": "1.2 s",
     "LCP": "1.2 s",
-    "TBT": "0 ms",
+    "TBT": "30 ms",
     "CLS": "0",
     "SI": "1.2 s"
   },
@@ -20,16 +20,27 @@
       "display": "1.2 s"
     },
     {
+      "id": "max-potential-fid",
+      "score": 0.93,
+      "title": "Max Potential First Input Delay",
+      "display": "120 ms"
+    },
+    {
       "id": "cache-insight",
       "score": 0.5,
       "title": "Use efficient cache lifetimes",
-      "display": "Est savings of 33 KiB"
+      "display": "Est savings of 38 KiB"
     },
     {
       "id": "document-latency-insight",
       "score": 0.5,
       "title": "Document request latency",
       "display": "Est savings of 16 KiB"
+    },
+    {
+      "id": "forced-reflow-insight",
+      "score": 0,
+      "title": "Forced reflow"
     },
     {
       "id": "network-dependency-tree-insight",
@@ -40,7 +51,7 @@
       "id": "render-blocking-insight",
       "score": 0,
       "title": "Render-blocking requests",
-      "display": "Est savings of 150 ms"
+      "display": "Est savings of 300 ms"
     }
   ]
 }

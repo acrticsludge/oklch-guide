@@ -123,6 +123,9 @@ try {
       "utf8",
     );
     const scan = async (tags) => {
+      // settle entrance animations first: axe must judge the resting state,
+      // not elements caught mid-fade
+      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
       await page.evaluate(axeSource);
       return page.evaluate((t) => window.axe.run(document, { runOnly: { type: "tag", values: t } }), tags);
     };

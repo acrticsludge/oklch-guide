@@ -53,10 +53,13 @@ if (root) {
     const groups = hues(parsed.h).map((h) => ramp(parsed.l, parsed.c, h, n));
 
     strip.replaceChildren();
+    let i = 0;
     for (const group of groups) {
       for (const { l, c, h } of group) {
         const cell = document.createElement("div");
         cell.style.background = cssOklch(l, c, h);
+        cell.style.setProperty("--i", String(i));
+        i += 1;
         const chip = document.createElement("span");
         chip.className = "chip";
         chip.textContent = oklchToHex(l, c, h);

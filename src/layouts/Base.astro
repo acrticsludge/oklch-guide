@@ -52,6 +52,7 @@ const isHome = Astro.url.pathname === "/";
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
+    <div class="progress" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
       <div class="page">
