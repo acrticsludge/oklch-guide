@@ -104,6 +104,29 @@ try {
       const onAttrs = [...html.matchAll(/\son[a-z]+="/g)];
       if (onAttrs.length) failures.push(`csp ${page}: ${onAttrs.length} inline event handler attribute(s)`);
     }
+
+    // Address guard: every absolute URL must point at the deployed host.
+    const deployed = "https://oklch-guide.pages.dev";    const files = [...pages, "sitemap.xml", "robots.txt", "manifest.webmanifest"];
+    for (const f of files) {
+      const text = fs.readFileSync(path.join(dist, f), "utf8");
+      for (const m of text.matchAll(/https?:\/\/[a-z0-9.-]+\.[a-z]{2,}/gi)) {
+        // cited documentation (MDN, the specs) is allowed; our own addresses are not
+        if (/w3\.org|mozilla\.org|schema\.org|github\.com|bottosson|apcacontrast|sitemaps\.org/i.test(m[0])) continue;
+        if (!m[0].startsWith(deployed)) failures.push(`address ${f}: ${m[0]} is not on ${deployed}`);
+      }
+    }
+
+    // Section-number guard: numbers must be non-decreasing down the page,
+    // and an intro may share its number with the tool that follows it.
+    const pageHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+    const numbers = [...pageHtml.matchAll(/<p class="kicker"><b>(\d+)<\/b>/g)].map((m) => parseInt(m[1], 10));
+    for (let i = 1; i < numbers.length; i += 1) {
+      if (numbers[i] < numbers[i - 1]) failures.push(`order: section ${numbers[i]} follows ${numbers[i - 1]}`);
+    }
+    const counts = numbers.reduce((acc, n) => ({ ...acc, [n]: (acc[n] ?? 0) + 1 }), {});
+    for (const [n, count] of Object.entries(counts)) {
+      if (count > 2) failures.push(`order: section ${n} appears ${count} times`);
+    }
     console.log("html-validate:", all.map((r) => `${r.page}=${r.valid}`).join(" "));
   }
 

@@ -8,7 +8,7 @@
   "metrics": {
     "FCP": "1.2 s",
     "LCP": "1.2 s",
-    "TBT": "30 ms",
+    "TBT": "20 ms",
     "CLS": "0",
     "SI": "1.2 s"
   },
@@ -21,9 +21,9 @@
     },
     {
       "id": "max-potential-fid",
-      "score": 0.93,
+      "score": 0.97,
       "title": "Max Potential First Input Delay",
-      "display": "120 ms"
+      "display": "100 ms"
     },
     {
       "id": "cache-insight",

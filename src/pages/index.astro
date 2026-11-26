@@ -78,26 +78,22 @@ import GamutDemo from "../components/GamutDemo.astro";
 
     <Picker />
 
-    <ModelCompare />
-
-    <ContrastChecker />
-
-    <PaletteGenerator />
-
     <section id="mixing-intro" class="section" aria-labelledby="mix-intro-title">
       <div class="section-lede">
-        <p class="kicker"><b>05</b> Mixing</p>
+        <p class="kicker"><b>02</b> Mixing</p>
         <h2 id="mix-intro-title" class="display">Interpolation needs a space.</h2>
       </div>
       <div class="prose">
         <p>
           <code>color-mix(in &lt;space&gt;, A, B)</code> blends two colors by
-          interpolating their coordinates in the named space. The default is
-          <code>oklab</code>. Mix in <code>srgb</code> and the midpoint of blue and
-          yellow is a muddy grey, because sRGB coordinates average encoded values.
-          Mix in <code>oklch</code> and the path curves through hue, which can
-          produce surprising intermediate hues. There is no correct space, only an
-          intended one: spec references at
+          interpolating their coordinates in the named space. The spec's default is
+          <code>oklab</code> when the space is omitted, but the space-less form is
+          newer than <code>color-mix()</code> itself, so name the space and every
+          current browser accepts it. Mix in <code>srgb</code> and the midpoint of
+          blue and yellow is a muddy grey, because sRGB coordinates average encoded
+          values. Mix in <code>oklch</code> and the path curves through hue, which
+          can produce surprising intermediate hues. There is no correct space, only
+          an intended one: spec references at
           <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix">MDN: color-mix()</a>
           and <a href="https://www.w3.org/TR/css-color-5/#color-mix">CSS Color 5</a>.
         </p>
@@ -108,11 +104,17 @@ import GamutDemo from "../components/GamutDemo.astro";
 
     <RelativeDemo />
 
+    <ModelCompare />
+
+    <ContrastChecker />
+
+    <PaletteGenerator />
+
     <GamutDemo />
 
     <section class="section" aria-labelledby="more-title">
       <div class="section-lede">
-        <p class="kicker"><b>08</b> Notes</p>
+        <p class="kicker"><b>07</b> Notes</p>
         <h2 id="more-title" class="display">Small print.</h2>
       </div>
       <div class="colophon">

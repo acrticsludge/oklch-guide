@@ -7,7 +7,7 @@ const initial = { fg: "#3a3a42", bg: "#f7f4ee" };
 
 <section id="contrast" class="section" aria-labelledby="contrast-title">
   <div class="section-lede">
-    <p class="kicker"><b>02</b> Tool: contrast</p>
+    <p class="kicker"><b>05</b> Tool: contrast</p>
     <h2 id="contrast-title" class="display">Two formulas, two verdicts.</h2>
     <p class="muted">
       WCAG 2 compares relative luminance as a ratio. APCA (the Accessible
@@ -40,13 +40,13 @@ const initial = { fg: "#3a3a42", bg: "#f7f4ee" };
           <dl class="readouts">
             <div>
               <dt>WCAG 2 ratio</dt>
-              <dd id="ct-ratio">0.00:1</dd>
-              <dd class="note" id="ct-wcag">…</dd>
+              <dd id="ct-ratio">10.26:1</dd>
+              <dd class="note" id="ct-wcag">AA body: AAA</dd>
             </div>
             <div>
               <dt>APCA Lc</dt>
-              <dd id="ct-apca">0</dd>
-              <dd class="note" id="ct-apca-level">…</dd>
+              <dd id="ct-apca">89.6</dd>
+              <dd class="note" id="ct-apca-level">body, min</dd>
             </div>
           </dl>
           <div class="table-scroll">
@@ -56,10 +56,10 @@ const initial = { fg: "#3a3a42", bg: "#f7f4ee" };
                 <tr><th scope="col">Use</th><th scope="col">Minimum</th><th scope="col">Result</th></tr>
               </thead>
               <tbody>
-                <tr><td>Body text (AA)</td><td class="n">4.5:1</td><td id="ct-r-aa">…</td></tr>
-                <tr><td>Large text (AA)</td><td class="n">3:1</td><td id="ct-r-laa">…</td></tr>
-                <tr><td>Body text (AAA)</td><td class="n">7:1</td><td id="ct-r-aaa">…</td></tr>
-                <tr><td>UI components</td><td class="n">3:1</td><td id="ct-r-ui">…</td></tr>
+                <tr><td>Body text (AA)</td><td class="n">4.5:1</td><td id="ct-r-aa">pass</td></tr>
+                <tr><td>Large text (AA)</td><td class="n">3:1</td><td id="ct-r-laa">pass</td></tr>
+                <tr><td>Body text (AAA)</td><td class="n">7:1</td><td id="ct-r-aaa">pass</td></tr>
+                <tr><td>UI components</td><td class="n">3:1</td><td id="ct-r-ui">pass</td></tr>
               </tbody>
             </table>
           </div>

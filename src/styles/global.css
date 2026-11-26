@@ -624,6 +624,14 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* static fallback colors for the picker's initial oklch(0.7 0.12 200) */
+  .pk-srgb { background: #00b4bc; }
+  .pk-p3 { background: color(display-p3 0.311 0.696 0.728); }
+
+  /* controls that only make sense once JS is running */
+  [data-enhanced] { visibility: hidden; }
+  .js [data-enhanced] { visibility: visible; }
+
   .swatch--split {
     grid-template-columns: 1fr 1fr;
     padding: 0;

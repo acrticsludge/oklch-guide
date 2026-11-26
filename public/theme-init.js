@@ -10,3 +10,5 @@ try {
 } catch {
   /* storage can throw in private modes; the media query default still applies */
 }
+/* marks that scripts run, so CSS can hide controls that only work upgraded */
+document.documentElement.classList.add("js");
