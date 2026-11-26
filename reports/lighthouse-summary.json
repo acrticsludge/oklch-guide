@@ -6,36 +6,36 @@
     "seo": 100
   },
   "metrics": {
-    "FCP": "1.2 s",
-    "LCP": "1.2 s",
-    "TBT": "20 ms",
+    "FCP": "1.4 s",
+    "LCP": "1.4 s",
+    "TBT": "10 ms",
     "CLS": "0",
-    "SI": "1.2 s"
+    "SI": "1.4 s"
   },
   "audits": [
     {
       "id": "first-contentful-paint",
-      "score": 0.99,
+      "score": 0.97,
       "title": "First Contentful Paint",
-      "display": "1.2 s"
+      "display": "1.4 s"
     },
     {
       "id": "max-potential-fid",
       "score": 0.97,
       "title": "Max Potential First Input Delay",
-      "display": "100 ms"
+      "display": "90 ms"
     },
     {
       "id": "cache-insight",
       "score": 0.5,
       "title": "Use efficient cache lifetimes",
-      "display": "Est savings of 38 KiB"
+      "display": "Est savings of 304 KiB"
     },
     {
       "id": "document-latency-insight",
       "score": 0.5,
       "title": "Document request latency",
-      "display": "Est savings of 16 KiB"
+      "display": "Est savings of 17 KiB"
     },
     {
       "id": "forced-reflow-insight",

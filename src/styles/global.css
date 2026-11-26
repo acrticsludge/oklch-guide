@@ -10,6 +10,31 @@
    tokens
    -------------------------------------------------------------------------- */
 @layer tokens {
+  /* self-hosted variable fonts (latin subsets), see public/fonts */
+  @font-face {
+    font-family: "Literata";
+    src: url("/fonts/literata.woff2") format("woff2");
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Literata";
+    src: url("/fonts/literata-italic.woff2") format("woff2");
+    font-weight: 200 900;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Spline Sans Mono";
+    src: url("/fonts/spline-mono.woff2") format("woff2");
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
   :root {
     color-scheme: light dark;
 
@@ -31,8 +56,8 @@
     --accent: light-dark(oklch(0.32 0.09 260), oklch(0.85 0.1 260));
 
     /* type */
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
-    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --serif: "Literata", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --mono: "Spline Sans Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
     /* fluid scale */
@@ -470,8 +495,7 @@
       oklch(0.7 0.30 360));
   }
 
-  .not-found {
-    display: grid;
+  .not-found {    display: grid;
     gap: var(--space-m);
     max-width: var(--measure);
 
@@ -489,6 +513,106 @@
       oklch(0.7 0.12 90), oklch(0.7 0.10 120), oklch(0.7 0.06 150),
       oklch(0.7 0.02 180), oklch(0.7 0 210));
     border: 1px solid var(--rule);
+  }
+
+  /* ---- scroll wheel: a pinned field that settles from all hues to sRGB ---- */
+  .scroller {
+    /* one screen of scroll drives the whole sequence */
+    min-block-size: 170svh;
+    padding: 0;
+    overflow: clip;
+
+    & .tool-head {
+      padding: var(--space-s) var(--space-m);
+    }
+  }
+
+  .wheel-stage {
+    position: sticky;
+    inset-block-start: 0;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-s);
+    align-content: center;
+    block-size: 100svh;
+    padding: var(--space-m);
+    outline-offset: -4px;
+  }
+
+  .wheel {
+    --size: min(60vmin, 22rem);
+    inline-size: var(--size);
+    block-size: var(--size);
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  .wheel-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+
+  .wheel-ring--hues {
+    background: conic-gradient(from 90deg,
+      oklch(0.7 0.21 0), oklch(0.7 0.19 15), oklch(0.7 0.19 30), oklch(0.7 0.20 45),
+      oklch(0.7 0.16 60), oklch(0.7 0.15 75), oklch(0.7 0.14 90), oklch(0.7 0.15 105),
+      oklch(0.7 0.17 120), oklch(0.7 0.20 135), oklch(0.7 0.19 150), oklch(0.7 0.15 165),
+      oklch(0.7 0.13 180), oklch(0.7 0.12 195), oklch(0.7 0.12 210), oklch(0.7 0.13 225),
+      oklch(0.7 0.16 240), oklch(0.7 0.16 255), oklch(0.7 0.16 270), oklch(0.7 0.16 285),
+      oklch(0.7 0.19 300), oklch(0.7 0.23 315), oklch(0.7 0.31 330), oklch(0.7 0.25 345),
+      oklch(0.7 0.21 360));
+    -webkit-mask: radial-gradient(circle, transparent 0 42%, #000 42.5% 100%);
+    mask: radial-gradient(circle, transparent 0 42%, #000 42.5% 100%);
+  }
+
+  .wheel-ring--srgb {
+    background: conic-gradient(from 90deg,
+      oklch(0.7 0.21 0), oklch(0.7 0.19 15), oklch(0.7 0.19 30), oklch(0.7 0.20 45),
+      oklch(0.7 0.16 60), oklch(0.7 0.15 75), oklch(0.7 0.14 90), oklch(0.7 0.15 105),
+      oklch(0.7 0.17 120), oklch(0.7 0.20 135), oklch(0.7 0.19 150), oklch(0.7 0.15 165),
+      oklch(0.7 0.13 180), oklch(0.7 0.12 195), oklch(0.7 0.12 210), oklch(0.7 0.13 225),
+      oklch(0.7 0.16 240), oklch(0.7 0.16 255), oklch(0.7 0.16 270), oklch(0.7 0.16 285),
+      oklch(0.7 0.19 300), oklch(0.7 0.23 315), oklch(0.7 0.31 330), oklch(0.7 0.25 345),
+      oklch(0.7 0.21 360));
+    -webkit-mask:
+      radial-gradient(circle, transparent 0 34%, #000 34.5% 40.5%, transparent 41%);
+    mask:
+      radial-gradient(circle, transparent 0 34%, #000 34.5% 40.5%, transparent 41%);
+    opacity: 0.55;
+  }
+
+  .wheel-core {
+    inline-size: 36%;
+    block-size: 36%;
+    border-radius: 50%;
+    border: 1px dashed var(--rule);
+  }
+
+  .wheel-legend {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-s);
+    inline-size: min(60vmin, 22rem);
+    font-family: var(--mono);
+    font-size: var(--step--1);
+    color: var(--ink-3);
+  }
+
+  .wheel-state {
+    color: var(--ink-2);
+    text-align: center;
+
+    & .when-settled { display: none; }
+  }
+
+  [data-settled] .wheel-state .when-open { display: none; }
+  [data-settled] .wheel-state .when-settled { display: inline; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroller { min-block-size: auto; }
+    .wheel-stage { position: static; }
   }
 
   .spectrum-tick {
@@ -773,7 +897,14 @@
     & tbody tr:hover { background: var(--paper-2); }
   }
 
-  .table-scroll { overflow-x: auto; }
+  .table-scroll {
+    overflow-x: auto;
+
+    &:focus-visible {
+      outline: var(--focus);
+      outline-offset: 2px;
+    }
+  }
 
   /* ---- model compare bar ---- */
   .compare {

@@ -9,7 +9,8 @@
     "test": "node --test test/"
   },
   "dependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "motion": "^14.14.0"
   },
   "devDependencies": {
     "@axe-core/puppeteer": "^4.14.1",

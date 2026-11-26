@@ -1,7 +1,7 @@
-lighthouse audit: first-contentful-paint 1.2 s
-lighthouse audit: max-potential-fid 100 ms
-lighthouse audit: cache-insight Est savings of 38 KiB
-lighthouse audit: document-latency-insight Est savings of 16 KiB
+lighthouse audit: first-contentful-paint 1.4 s
+lighthouse audit: max-potential-fid 90 ms
+lighthouse audit: cache-insight Est savings of 304 KiB
+lighthouse audit: document-latency-insight Est savings of 17 KiB
 lighthouse audit: forced-reflow-insight 
 lighthouse audit: network-dependency-tree-insight 
 lighthouse audit: render-blocking-insight Est savings of 300 ms

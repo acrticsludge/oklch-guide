@@ -63,4 +63,31 @@ const L = 0.7;
       </p>
     </div>
   </div>
+
+  <div class="tool scroller" data-scroll-wheel>
+    <div class="tool-head">
+      <h3>what a display can actually show</h3>
+      <p>Scroll: every hue at maximum chroma resolves down to the sRGB boundary. The outer ring is what OKLCH can describe; the inner one is what an sRGB screen paints.</p>
+    </div>
+    <div class="wheel-stage" tabindex="0">
+      <div class="wheel" aria-hidden="true">
+        <div class="wheel-ring wheel-ring--hues"></div>
+        <div class="wheel-ring wheel-ring--srgb"></div>
+        <div class="wheel-core"></div>
+      </div>
+      <div class="wheel-legend" aria-hidden="true">
+        <span>oklch, every hue</span>
+        <span>sRGB boundary</span>
+      </div>
+      <p class="wheel-state mono small" aria-live="off">
+        <span class="when-open">scrolling: comparing the full hue circle with sRGB</span>
+        <span class="when-settled">settled: this is what an sRGB screen can show</span>
+      </p>
+      <p class="small faint wheel-caption">
+        The rings are painted at the maximum chroma each space allows at L = 0.7.
+        As you scroll, the saturated field settles into the sRGB ring, the colors a
+        normal screen can reproduce.
+      </p>
+    </div>
+  </div>
 </section>
