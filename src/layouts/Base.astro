@@ -48,6 +48,7 @@ const isHome = Astro.url.pathname === "/";
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap.xml" />
     <script is:inline src="/theme-init.js"></script>
+    <script is:inline src="/theme.js" defer></script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
@@ -86,9 +87,6 @@ const isHome = Astro.url.pathname === "/";
         </span>
       </div>
     </footer>
-    <script>
-      import "../scripts/theme.js";
-    </script>
     {isHome && (
       <script>
         import "../scripts/picker.js";

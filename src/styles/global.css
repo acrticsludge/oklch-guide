@@ -80,7 +80,6 @@
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; }
   * { margin: 0; }
-  html, body { height: 100%; }
   body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   img, picture, svg, canvas, video { display: block; max-width: 100%; }
   input, button, textarea, select { font: inherit; color: inherit; }
@@ -102,7 +101,7 @@
     line-height: 1.55;
     display: grid;
     grid-template-rows: auto 1fr auto;
-    min-height: 100svh;
+    min-block-size: 100svh;
   }
 
   a {

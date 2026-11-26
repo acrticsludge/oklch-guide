@@ -94,6 +94,16 @@ try {
         if (m.severity === 2) failures.push(`html ${r.page}: ${m.ruleId} ${m.message} (line ${m.line})`);
       }
     }
+    // CSP guard: no inline scripts or event-handler attributes may ship,
+    // because the production policy has no 'unsafe-inline'.
+    for (const page of pages) {
+      const html = fs.readFileSync(path.join(dist, page), "utf8");
+      const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)]
+        .filter((m) => m[1].trim().length > 0);
+      if (inlineScripts.length) failures.push(`csp ${page}: ${inlineScripts.length} inline script(s) would be blocked`);
+      const onAttrs = [...html.matchAll(/\son[a-z]+="/g)];
+      if (onAttrs.length) failures.push(`csp ${page}: ${onAttrs.length} inline event handler attribute(s)`);
+    }
     console.log("html-validate:", all.map((r) => `${r.page}=${r.valid}`).join(" "));
   }
 
