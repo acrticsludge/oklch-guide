@@ -37,6 +37,17 @@ npx wrangler pages deploy dist --project-name oklch-guide
 
 `public/_headers` (copied into `dist/`) carries the CSP, HSTS and caching rules.
 
+## Status
+
+Built and tested locally. Not yet deployed: the Cloudflare MCP and the local
+wrangler session both fail authentication in this environment (HTTP 503,
+code 10001). Once authenticated:
+
+```sh
+npx wrangler pages project create oklch-guide --production-branch main
+npx wrangler pages deploy dist --project-name oklch-guide
+```
+
 ## Layout
 
 ```
